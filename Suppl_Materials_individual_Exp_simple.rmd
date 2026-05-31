@@ -929,7 +929,10 @@ df.perdist.sum_p <- df.perdist %>%
   #                                            "SelfNeut", "SelfGood", "SelfBad"))) %>%
   dplyr::filter(!is.na(distance)) %>%
   dplyr::group_by(condition) %>%
-  dplyr::summarise_each(funs(mean, sd, se=sd(.)/sqrt(n())), distance) %>%
+  dplyr::summarise(mean = mean(distance),
+                   sd = sd(distance),
+                   se = sd(distance)/sqrt(n()),
+                   .groups = "drop") %>%
   dplyr::select(condition, mean) %>%
   dplyr::add_row(condition = c("Self_Self", "Good_Good",
                                 "Neut_Neut","Bad_Bad")) %>%
